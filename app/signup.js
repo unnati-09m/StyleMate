@@ -43,6 +43,24 @@ export default function SignupScreen() {
       const existingText = await AsyncStorage.getItem("stylemate-profile");
       const existingProfile = existingText ? JSON.parse(existingText) : null;
 
+      if (existingProfile && existingProfile.email === cleanEmail) {
+        const existingPassword = await SecureStore.getItemAsync(
+          "stylemate-password:" + cleanEmail
+        );
+
+        if (existingPassword) {
+          Alert.alert(
+            "You already have a StyleMate profile",
+            "This email is already registered on this device. Please log in instead of creating another profile.",
+            [
+              { text: "Not now", style: "cancel" },
+              { text: "Go to login", onPress: () => router.replace("/login") },
+            ]
+          );
+          return;
+        }
+      }
+
       if (existingProfile && existingProfile.email !== cleanEmail) {
         Alert.alert(
           "A profile already exists",
