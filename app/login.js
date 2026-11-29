@@ -13,7 +13,7 @@ import {
 import { Link, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { COLORS, RADIUS } from "../constants/theme";
+import { RADIUS } from "../constants/theme";
 
 export default function LoginScreen() {
   const router = useRouter();
@@ -37,6 +37,22 @@ export default function LoginScreen() {
         return;
       }
 
+      const now = new Date().toISOString();
+      const updatedProfile = {
+        ...profile,
+        lastLoginAt: now,
+        loginCount: (profile.loginCount || 0) + 1,
+      };
+      const savedHistory = await AsyncStorage.getItem("stylemate-login-history");
+      const history = savedHistory ? JSON.parse(savedHistory) : [];
+      const updatedHistory = [
+        { action: "login", email: cleanEmail, at: now },
+        ...(Array.isArray(history) ? history : []),
+      ].slice(0, 50);
+
+      await AsyncStorage.setItem("stylemate-profile", JSON.stringify(updatedProfile));
+      await AsyncStorage.setItem("stylemate-login-history", JSON.stringify(updatedHistory));
+      await AsyncStorage.setItem("stylemate-session", "true");
       router.replace("/(tabs)");
     } catch (error) {
       console.error("Profile login failed:", error);
@@ -60,18 +76,7 @@ export default function LoginScreen() {
 
         <View style={styles.formCard}>
           <Text style={styles.label}>EMAIL ADDRESS</Text>
-          <TextInput
-            value={email}
-            onChangeText={setEmail}
-            placeholder="you@example.com"
-            placeholderTextColor="#A29A92"
-            keyboardType="email-address"
-            autoCapitalize="none"
-            autoCorrect={false}
-            style={styles.input}
-            returnKeyType="done"
-            onSubmitEditing={login}
-          />
+          <TextInput value={email} onChangeText={setEmail} placeholder="you@example.com" placeholderTextColor="#A29A92" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} style={styles.input} returnKeyType="done" onSubmitEditing={login} />
           <Pressable style={[styles.primaryButton, busy && styles.disabled]} onPress={login} disabled={busy}>
             <Text style={styles.primaryText}>{busy ? "Opening your profile…" : "Continue to StyleMate"}</Text>
             <Text style={styles.arrow}>→</Text>
