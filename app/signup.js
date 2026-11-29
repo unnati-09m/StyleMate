@@ -45,7 +45,7 @@ export default function SignupScreen() {
 
       if (existingProfile && existingProfile.email === cleanEmail) {
         const existingPassword = await SecureStore.getItemAsync(
-          "stylemate-password:" + cleanEmail
+          "stylemate-password"
         );
 
         if (existingPassword) {
@@ -79,7 +79,7 @@ export default function SignupScreen() {
         loginCount: (existingProfile?.loginCount || 0) + 1,
       };
 
-      await SecureStore.setItemAsync("stylemate-password:" + cleanEmail, password);
+      await SecureStore.setItemAsync("stylemate-password", password);
       await AsyncStorage.setItem("stylemate-profile", JSON.stringify(profile));
       await AsyncStorage.setItem("stylemate-session", "true");
 
