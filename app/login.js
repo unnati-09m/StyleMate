@@ -78,7 +78,7 @@ export default function LoginScreen() {
           <Link href="/welcome" asChild><Pressable><Text style={styles.back}>←  BACK TO STYLEMATE</Text></Pressable></Link>
           <View style={styles.heading}>
             <Text style={styles.eyebrow}>WELCOME BACK</Text>
-            <Text style={styles.title}>Your wardrobe{"\\n"}missed you.</Text>
+            <Text style={styles.title}>Your wardrobe{"\n"}missed you.</Text>
             <Text style={styles.description}>Log in with the email and password you used when creating your profile.</Text>
           </View>
           <View style={styles.formCard}>
