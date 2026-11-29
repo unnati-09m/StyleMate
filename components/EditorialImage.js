@@ -4,7 +4,7 @@ import { Image, StyleSheet, Text, View } from "react-native";
 export default function EditorialImage({
   source,
   style,
-  resizeMode = "contain",
+  resizeMode = "cover",
   fallbackLabel = "STYLEMATE",
 }) {
   const [failed, setFailed] = useState(false);
@@ -13,7 +13,7 @@ export default function EditorialImage({
     <View style={[styles.frame, style]}>
       {!failed ? (
         <Image
-          source={{ uri: source }}
+          source={typeof source === "number" ? source : { uri: source }}
           style={StyleSheet.absoluteFill}
           resizeMode={resizeMode}
           onError={() => setFailed(true)}
