@@ -14,8 +14,6 @@ import { Link, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { COLORS, RADIUS } from "../constants/theme";
-import { EDITORIAL_IMAGES } from "../constants/editorialImages";
-import EditorialImage from "../components/EditorialImage";
 
 export default function LoginScreen() {
   const router = useRouter();
@@ -53,11 +51,6 @@ export default function LoginScreen() {
       <KeyboardAvoidingView style={styles.keyboard} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <ScrollView contentContainerStyle={styles.screen} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
         <Link href="/welcome" asChild><Pressable><Text style={styles.back}>←  BACK TO STYLEMATE</Text></Pressable></Link>
-
-        <View style={styles.hero}>
-          <EditorialImage source={EDITORIAL_IMAGES.login} style={styles.heroPhoto} fallbackLabel="White tailored fashion editorial" />
-          <View style={styles.heroTag}><Text style={styles.heroTagText}>YOUR STYLE SPACE  /  02</Text></View>
-        </View>
 
         <View style={styles.heading}>
           <Text style={styles.eyebrow}>WELCOME BACK</Text>
@@ -109,11 +102,7 @@ const styles = StyleSheet.create({
   keyboard: { flex: 1, backgroundColor: "#FFFFFF" },
   screen: { flexGrow: 1, paddingHorizontal: 19, paddingTop: 21, paddingBottom: 30 },
   back: { color: "#77716B", fontSize: 7, fontWeight: "900", letterSpacing: 1.1, marginBottom: 15 },
-  hero: { width: "100%", aspectRatio: 2 / 3, borderRadius: 17, overflow: "hidden", backgroundColor: "#EAE5DF", position: "relative" },
-  heroPhoto: { ...StyleSheet.absoluteFillObject },
-  heroTag: { position: "absolute", top: 12, left: 12, borderRadius: 18, backgroundColor: "rgba(255,255,255,0.94)", paddingHorizontal: 10, paddingVertical: 7 },
-  heroTagText: { color: "#171717", fontSize: 7, fontWeight: "900", letterSpacing: 0.8 },
-  heading: { marginTop: 22 },
+  heading: { marginTop: 12 },
   eyebrow: { color: "#98775F", fontSize: 7, fontWeight: "900", letterSpacing: 1.4 },
   title: { color: "#171717", fontSize: 32, lineHeight: 35, fontWeight: "900", letterSpacing: -1.2, marginTop: 7 },
   description: { color: "#706A64", fontSize: 10, lineHeight: 16, marginTop: 8 },
