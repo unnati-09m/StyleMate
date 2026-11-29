@@ -205,7 +205,7 @@ export default function HomeScreen() {
             source={EDITORIAL_IMAGES.home}
             style={StyleSheet.absoluteFill}
             resizeMode="cover"
-            fallbackLabel="Minimal neutral street-style outfit"
+            fallbackLabel="Neutral trench coat and wide-leg trousers outfit"
           />
           <View style={styles.heroPhotoShade} />
           <View style={styles.heroPhotoCopy}>
@@ -222,14 +222,14 @@ export default function HomeScreen() {
 
         <View style={styles.outfitIdeaRow}>
           <View style={styles.outfitIdeaCard}>
-            <EditorialImage source={EDITORIAL_IMAGES.homeDetailOne} style={styles.outfitIdeaImage} resizeMode="cover" fallbackLabel="Neutral trench coat outfit" />
-            <Text style={styles.outfitIdeaTitle}>THE NEUTRAL EDIT</Text>
-            <Text style={styles.outfitIdeaDescription}>Trench coat · knitwear · wide-leg trousers</Text>
+            <EditorialImage source={EDITORIAL_IMAGES.homeDetailOne} style={styles.outfitIdeaImage} resizeMode="cover" fallbackLabel="White shirt and blue wide-leg denim outfit" />
+            <Text style={styles.outfitIdeaTitle}>THE DENIM EDIT</Text>
+            <Text style={styles.outfitIdeaDescription}>White shirt · relaxed denim · everyday sneakers</Text>
           </View>
           <View style={styles.outfitIdeaCard}>
-            <EditorialImage source={EDITORIAL_IMAGES.homeDetailTwo} style={styles.outfitIdeaImage} resizeMode="cover" fallbackLabel="Relaxed minimalist outfit" />
-            <Text style={styles.outfitIdeaTitle}>THE CITY LOOK</Text>
-            <Text style={styles.outfitIdeaDescription}>Relaxed layers · clean lines · easy styling</Text>
+            <EditorialImage source={EDITORIAL_IMAGES.homeDetailTwo} style={styles.outfitIdeaImage} resizeMode="cover" fallbackLabel="Brown blazer and ivory tailored trousers outfit" />
+            <Text style={styles.outfitIdeaTitle}>THE TAILORED EDIT</Text>
+            <Text style={styles.outfitIdeaDescription}>Brown blazer · ivory trousers · polished layers</Text>
           </View>
         </View>
 
@@ -377,7 +377,7 @@ const styles = StyleSheet.create({
   inspirationIntroText: { color: "#77716B", fontSize: 9, lineHeight: 14, marginTop: 4 },
   outfitIdeaRow: { flexDirection: "row", gap: 10 },
   outfitIdeaCard: { flex: 1, minWidth: 0 },
-  outfitIdeaImage: { width: "100%", height: 205, borderRadius: 12, backgroundColor: "#EAE5DF" },
+  outfitIdeaImage: { width: "100%", height: 230, borderRadius: 12, backgroundColor: "#EAE5DF" },
   outfitIdeaTitle: { color: "#171717", fontSize: 8, fontWeight: "900", letterSpacing: 0.9, marginTop: 9 },
   outfitIdeaDescription: { color: "#77716B", fontSize: 8, lineHeight: 12, marginTop: 4 },
   editorialCaption: { flexDirection: "row", alignItems: "center", paddingHorizontal: 3, paddingTop: 13 },
