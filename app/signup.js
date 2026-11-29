@@ -13,7 +13,7 @@ import {
 import { Link, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { COLORS, RADIUS } from "../constants/theme";
+import { RADIUS } from "../constants/theme";
 
 export default function SignupScreen() {
   const router = useRouter();
@@ -36,7 +36,21 @@ export default function SignupScreen() {
 
     try {
       setBusy(true);
-      await AsyncStorage.setItem("stylemate-profile", JSON.stringify({ name: cleanName, email: cleanEmail }));
+      const now = new Date().toISOString();
+      const profile = {
+        name: cleanName,
+        email: cleanEmail,
+        createdAt: now,
+        lastLoginAt: now,
+        loginCount: 1,
+      };
+
+      await AsyncStorage.setItem("stylemate-profile", JSON.stringify(profile));
+      await AsyncStorage.setItem("stylemate-session", "true");
+      await AsyncStorage.setItem(
+        "stylemate-login-history",
+        JSON.stringify([{ action: "profile_created", email: cleanEmail, at: now }])
+      );
       router.replace("/(tabs)");
     } catch (error) {
       console.error("Profile save failed:", error);
@@ -60,28 +74,9 @@ export default function SignupScreen() {
 
         <View style={styles.formCard}>
           <Text style={styles.label}>YOUR NAME</Text>
-          <TextInput
-            value={name}
-            onChangeText={setName}
-            placeholder="How should we call you?"
-            placeholderTextColor="#A29A92"
-            autoCapitalize="words"
-            style={styles.input}
-            returnKeyType="next"
-          />
+          <TextInput value={name} onChangeText={setName} placeholder="How should we call you?" placeholderTextColor="#A29A92" autoCapitalize="words" style={styles.input} returnKeyType="next" />
           <Text style={[styles.label, styles.emailLabel]}>EMAIL ADDRESS</Text>
-          <TextInput
-            value={email}
-            onChangeText={setEmail}
-            placeholder="you@example.com"
-            placeholderTextColor="#A29A92"
-            keyboardType="email-address"
-            autoCapitalize="none"
-            autoCorrect={false}
-            style={styles.input}
-            returnKeyType="done"
-            onSubmitEditing={createProfile}
-          />
+          <TextInput value={email} onChangeText={setEmail} placeholder="you@example.com" placeholderTextColor="#A29A92" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} style={styles.input} returnKeyType="done" onSubmitEditing={createProfile} />
           <Pressable style={[styles.primaryButton, busy && styles.disabled]} onPress={createProfile} disabled={busy}>
             <Text style={styles.primaryText}>{busy ? "Creating your profile…" : "Create my profile"}</Text>
             <Text style={styles.arrow}>→</Text>
