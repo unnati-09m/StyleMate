@@ -7,9 +7,15 @@ Use this checklist to prepare the app for the Mobile Application Development eva
 - [ ] Visible copy is rendered using React Native Text.
 - [ ] All app actions use native Pressable or navigation links with native touch targets.
 - [ ] Background the app and reopen it from Home and Wardrobe. Confirm it does not crash and saved data is intact.
+- [ ] Confirm the password is stored using Expo SecureStore and is not written into AsyncStorage or logs.
 
 ## 2. Navigation
-- [ ] Create a local profile and confirm it opens the tab navigator.
+- [ ] Create a local profile with a valid email and password (minimum 8 characters) and confirm it opens the tab navigator.
+- [ ] Confirm a second profile with a different email is not allowed on the same installation.
+- [ ] Log out and log back in with the same email and password.
+- [ ] Enter an incorrect password and confirm login is rejected.
+- [ ] Confirm the last-login timestamp and login count update after a successful login.
+- [ ] Confirm the existing profile can add a password after updating from the earlier email-only version without losing wardrobe data.
 - [ ] Move between Home, Wardrobe, Saved and History.
 - [ ] Open Outfit Studio from Home.
 - [ ] Generate a look and open Look Details.
@@ -79,3 +85,19 @@ Do not upgrade to a different Expo SDK major version as part of the final test w
 - Outfit recommendations are deterministic JavaScript rules, not AI-generated.
 - Notifications are local reminders. Remote push is not configured.
 - Camera permission and camera capture should be demonstrated on a physical device; the iOS Simulator does not have a real camera.
+
+
+## Android APK submission
+
+The repository includes an EAS preview profile that produces an installable APK.
+
+~~~~bash
+npm install
+npx expo install --check
+npx expo-doctor
+npx eas-cli login
+npx eas-cli build:configure
+npx eas-cli build --platform android --profile preview
+~~~~
+
+Complete the EAS project setup when prompted. When the cloud build finishes, download the APK from the build page and install it on an Android device for a final smoke test. Do not submit an iOS simulator screenshot as an APK.
