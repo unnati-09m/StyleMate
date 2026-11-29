@@ -127,7 +127,7 @@ export default function HomeScreen() {
           style: "destructive",
           onPress: async () => {
             try {
-              await AsyncStorage.removeItem("stylemate-profile");
+              await AsyncStorage.setItem("stylemate-session", "false");
               router.replace("/welcome");
             } catch (error) {
               Alert.alert("Couldn't log out", "Please try again.");
