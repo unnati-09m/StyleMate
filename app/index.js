@@ -8,16 +8,19 @@ export default function Index() {
   const [destination, setDestination] = useState(null);
 
   useEffect(() => {
-    async function checkProfile() {
+    async function checkSession() {
       try {
-        const savedProfile = await AsyncStorage.getItem("stylemate-profile");
-        setDestination(savedProfile ? "/(tabs)" : "/welcome");
+        const [savedProfile, activeSession] = await Promise.all([
+          AsyncStorage.getItem("stylemate-profile"),
+          AsyncStorage.getItem("stylemate-session"),
+        ]);
+        setDestination(savedProfile && activeSession === "true" ? "/(tabs)" : "/welcome");
       } catch {
         setDestination("/welcome");
       }
     }
 
-    checkProfile();
+    checkSession();
   }, []);
 
   if (!destination) {
