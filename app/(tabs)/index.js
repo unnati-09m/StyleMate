@@ -200,56 +200,43 @@ export default function HomeScreen() {
           <Text style={styles.editorialSectionIndex}>01 — 03</Text>
         </View>
 
-        <View style={styles.photoMosaic}>
-          <View style={styles.mainPhotoTile}>
-            <EditorialImage
-              source={EDITORIAL_IMAGES.home}
-              style={StyleSheet.absoluteFill}
-              resizeMode="cover"
-              fallbackLabel="Neutral studio fashion editorial"
-            />
-            <View style={styles.mainPhotoShade} />
-            <View style={styles.mainPhotoCopy}>
-              <Text style={styles.photoEyebrow}>MAKE EVERY PIECE COUNT</Text>
-              <Text style={styles.photoHeadline}>Style starts{"\n"}with what you own.</Text>
-              <Text style={styles.photoCaption}>Find a fresh way to wear your favourites.</Text>
-            </View>
-            <View style={styles.photoIndex}><Text style={styles.photoIndexText}>01</Text></View>
+        <View style={styles.heroPhoto}>
+          <EditorialImage
+            source={EDITORIAL_IMAGES.home}
+            style={StyleSheet.absoluteFill}
+            resizeMode="cover"
+            fallbackLabel="Minimal neutral street-style outfit"
+          />
+          <View style={styles.heroPhotoShade} />
+          <View style={styles.heroPhotoCopy}>
+            <Text style={styles.photoEyebrow}>LOOK 01  /  EVERYDAY ELEGANCE</Text>
+            <Text style={styles.heroPhotoHeadline}>Simple pieces.{"\n"}Strong style.</Text>
+            <Text style={styles.photoCaption}>A long coat, soft layers and relaxed trousers.</Text>
           </View>
+        </View>
 
-          <View style={styles.sidePhotoColumn}>
-            <View style={styles.sidePhotoTile}>
-              <EditorialImage
-                source={EDITORIAL_IMAGES.homeDetailOne}
-                style={StyleSheet.absoluteFill}
-                resizeMode="cover"
-                fallbackLabel="Soft neutral fashion editorial"
-              />
-              <View style={styles.sidePhotoShade} />
-              <View style={styles.sidePhotoTag}>
-                <Text style={styles.sidePhotoTagText}>THE EVERYDAY EDIT</Text>
-              </View>
-            </View>
+        <View style={styles.inspirationIntro}>
+          <Text style={styles.inspirationIntroTitle}>A little outfit inspiration</Text>
+          <Text style={styles.inspirationIntroText}>Looks to spark ideas for pieces you already own.</Text>
+        </View>
 
-            <View style={styles.sidePhotoTile}>
-              <EditorialImage
-                source={EDITORIAL_IMAGES.homeDetailTwo}
-                style={StyleSheet.absoluteFill}
-                resizeMode="cover"
-                fallbackLabel="Warm studio fashion editorial"
-              />
-              <View style={styles.sidePhotoShade} />
-              <View style={styles.sidePhotoTag}>
-                <Text style={styles.sidePhotoTagText}>A LITTLE INSPIRATION</Text>
-              </View>
-            </View>
+        <View style={styles.outfitIdeaRow}>
+          <View style={styles.outfitIdeaCard}>
+            <EditorialImage source={EDITORIAL_IMAGES.homeDetailOne} style={styles.outfitIdeaImage} resizeMode="cover" fallbackLabel="Neutral trench coat outfit" />
+            <Text style={styles.outfitIdeaTitle}>THE NEUTRAL EDIT</Text>
+            <Text style={styles.outfitIdeaDescription}>Trench coat · knitwear · wide-leg trousers</Text>
+          </View>
+          <View style={styles.outfitIdeaCard}>
+            <EditorialImage source={EDITORIAL_IMAGES.homeDetailTwo} style={styles.outfitIdeaImage} resizeMode="cover" fallbackLabel="Relaxed minimalist outfit" />
+            <Text style={styles.outfitIdeaTitle}>THE CITY LOOK</Text>
+            <Text style={styles.outfitIdeaDescription}>Relaxed layers · clean lines · easy styling</Text>
           </View>
         </View>
 
         <View style={styles.editorialCaption}>
           <View style={styles.editorialCaptionCopy}>
             <Text style={styles.editorialCaptionTitle}>Your next look starts here.</Text>
-            <Text style={styles.editorialCaptionText}>Choose an occasion. We'll bring your own pieces together.</Text>
+            <Text style={styles.editorialCaptionText}>Build an outfit using clothes from your own wardrobe.</Text>
           </View>
           <Pressable style={styles.editorialRoundButton} onPress={() => router.push("/outfit-studio")}>
             <Text style={styles.editorialRoundButtonText}>↗</Text>
@@ -376,20 +363,23 @@ const styles = StyleSheet.create({
   editorialSectionHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 3, paddingBottom: 10 },
   editorialSectionKicker: { color: "#6F6862", fontSize: 7, fontWeight: "900", letterSpacing: 1.3 },
   editorialSectionIndex: { color: "#9A7864", fontSize: 7, fontWeight: "900", letterSpacing: 1 },
-  photoMosaic: { flexDirection: "row", height: 272, gap: 8 },
-  mainPhotoTile: { flex: 1.18, borderRadius: 14, overflow: "hidden", backgroundColor: "#EAE5DF", position: "relative" },
-  mainPhotoShade: { ...StyleSheet.absoluteFillObject, backgroundColor: "rgba(0,0,0,0.23)" },
-  mainPhotoCopy: { position: "absolute", left: 13, right: 10, bottom: 16 },
+  heroPhoto: { height: 430, borderRadius: 16, overflow: "hidden", backgroundColor: "#EAE5DF", position: "relative" },
+  heroPhotoShade: { ...StyleSheet.absoluteFillObject, backgroundColor: "rgba(0,0,0,0.22)" },
+  heroPhotoCopy: { position: "absolute", left: 17, right: 14, bottom: 22 },
+  heroPhotoHeadline: { color: "#FFFFFF", fontSize: 34, lineHeight: 37, fontWeight: "900", letterSpacing: -1.2, marginTop: 9 },
   photoEyebrow: { color: "#FFFFFF", fontSize: 7, fontWeight: "900", letterSpacing: 1.1 },
   photoHeadline: { color: "#FFFFFF", fontSize: 25, lineHeight: 27, fontWeight: "900", letterSpacing: -0.9, marginTop: 7 },
   photoCaption: { color: "#FFFFFF", fontSize: 8, lineHeight: 12, marginTop: 6, maxWidth: 145 },
   photoIndex: { position: "absolute", top: 10, left: 10, backgroundColor: "rgba(255,255,255,0.92)", borderRadius: 12, paddingHorizontal: 8, paddingVertical: 5 },
   photoIndexText: { color: "#171717", fontSize: 7, fontWeight: "900" },
-  sidePhotoColumn: { flex: 0.88, gap: 8 },
-  sidePhotoTile: { flex: 1, borderRadius: 14, overflow: "hidden", backgroundColor: "#EAE5DF", position: "relative" },
-  sidePhotoShade: { ...StyleSheet.absoluteFillObject, backgroundColor: "rgba(0,0,0,0.12)" },
-  sidePhotoTag: { position: "absolute", bottom: 8, left: 8, right: 8, borderRadius: 12, backgroundColor: "rgba(255,255,255,0.93)", paddingHorizontal: 7, paddingVertical: 6, alignItems: "center" },
-  sidePhotoTagText: { color: "#171717", fontSize: 6, fontWeight: "900", letterSpacing: 0.5 },
+  inspirationIntro: { paddingTop: 17, paddingBottom: 10 },
+  inspirationIntroTitle: { color: "#171717", fontSize: 15, fontWeight: "900", letterSpacing: -0.3 },
+  inspirationIntroText: { color: "#77716B", fontSize: 9, lineHeight: 14, marginTop: 4 },
+  outfitIdeaRow: { flexDirection: "row", gap: 10 },
+  outfitIdeaCard: { flex: 1, minWidth: 0 },
+  outfitIdeaImage: { width: "100%", height: 205, borderRadius: 12, backgroundColor: "#EAE5DF" },
+  outfitIdeaTitle: { color: "#171717", fontSize: 8, fontWeight: "900", letterSpacing: 0.9, marginTop: 9 },
+  outfitIdeaDescription: { color: "#77716B", fontSize: 8, lineHeight: 12, marginTop: 4 },
   editorialCaption: { flexDirection: "row", alignItems: "center", paddingHorizontal: 3, paddingTop: 13 },
   editorialCaptionCopy: { flex: 1, paddingRight: 8 },
   editorialCaptionTitle: { color: "#171717", fontSize: 11, fontWeight: "900" },
