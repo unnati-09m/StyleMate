@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Image, StyleSheet, Text, View } from "react-native";
 
@@ -9,12 +10,16 @@ export default function EditorialImage({
 }) {
   const [failed, setFailed] = useState(false);
 
+  // Supports require(), image objects and URL strings.
+  const imageSource =
+    typeof source === "string" ? { uri: source } : source;
+
   return (
     <View style={[styles.frame, style]}>
-      {!failed ? (
+      {!failed && imageSource ? (
         <Image
-          source={typeof source === "number" ? source : { uri: source }}
-          style={StyleSheet.absoluteFill}
+          source={imageSource}
+          style={styles.image}
           resizeMode={resizeMode}
           onError={() => setFailed(true)}
           accessible
@@ -23,7 +28,9 @@ export default function EditorialImage({
       ) : (
         <View style={styles.fallback}>
           <Text style={styles.fallbackBrand}>STYLEMATE</Text>
-          <Text style={styles.fallbackText}>YOUR PERSONAL STYLE SPACE</Text>
+          <Text style={styles.fallbackText}>
+            YOUR PERSONAL STYLE SPACE
+          </Text>
         </View>
       )}
     </View>
@@ -35,6 +42,13 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     backgroundColor: "#EAE5DF",
   },
+
+  image: {
+    ...StyleSheet.absoluteFillObject,
+    width: "100%",
+    height: "100%",
+  },
+
   fallback: {
     flex: 1,
     alignItems: "center",
@@ -42,12 +56,14 @@ const styles = StyleSheet.create({
     backgroundColor: "#EAE5DF",
     padding: 20,
   },
+
   fallbackBrand: {
     color: "#171717",
     fontSize: 16,
     fontWeight: "900",
     letterSpacing: 2,
   },
+
   fallbackText: {
     color: "#796B61",
     fontSize: 8,
