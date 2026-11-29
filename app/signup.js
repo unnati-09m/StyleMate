@@ -25,7 +25,7 @@ export default function SignupScreen() {
       Alert.alert("A little more information", "Please complete every field.");
       return;
     }
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(cleanEmail)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
       Alert.alert("Check your email", "Please enter a valid email address.");
       return;
     }
@@ -91,7 +91,7 @@ export default function SignupScreen() {
           <Link href="/welcome" asChild><Pressable><Text style={styles.back}>←  BACK TO STYLEMATE</Text></Pressable></Link>
           <View style={styles.heading}>
             <Text style={styles.eyebrow}>LET'S MAKE THIS YOUR SPACE</Text>
-            <Text style={styles.title}>A wardrobe that{"\\n"}feels like you.</Text>
+            <Text style={styles.title}>A wardrobe that{"\n"}feels like you.</Text>
             <Text style={styles.description}>Create your profile and keep your personal style saved on this device.</Text>
           </View>
           <View style={styles.formCard}>
