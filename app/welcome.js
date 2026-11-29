@@ -2,8 +2,6 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Link } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { COLORS, RADIUS, SPACING } from "../constants/theme";
-import { EDITORIAL_IMAGES } from "../constants/editorialImages";
-import EditorialImage from "../components/EditorialImage";
 
 function FeatureLine({ number, title, text }) {
   return (
@@ -27,17 +25,6 @@ export default function WelcomeScreen() {
           <Text style={styles.brandSub}>THE EVERYDAY STYLE EDIT</Text>
         </View>
         <Text style={styles.navIndex}>EST. FOR YOUR WARDROBE</Text>
-      </View>
-
-      <View style={styles.hero}>
-        <EditorialImage
-          source={EDITORIAL_IMAGES.welcome}
-          style={styles.heroImage}
-          fallbackLabel="Full length neutral fashion editorial"
-        />
-        <View style={styles.photoLabel}>
-          <Text style={styles.photoLabelText}>01 / YOUR PERSONAL STYLE SPACE</Text>
-        </View>
       </View>
 
       <View style={styles.heading}>
@@ -97,11 +84,7 @@ const styles = StyleSheet.create({
   brand: { color: "#171717", fontSize: 20, fontWeight: "900", letterSpacing: 2 },
   brandSub: { color: "#8C8279", fontSize: 7, fontWeight: "800", letterSpacing: 1.4, marginTop: 4 },
   navIndex: { color: "#8C8279", fontSize: 6, fontWeight: "900", letterSpacing: 1, textAlign: "right" },
-  hero: { width: "100%", aspectRatio: 2 / 3, borderRadius: 17, overflow: "hidden", backgroundColor: "#E8E1D9", position: "relative" },
-  heroImage: { ...StyleSheet.absoluteFillObject },
-  photoLabel: { position: "absolute", top: 13, left: 13, backgroundColor: "rgba(255,255,255,0.94)", borderRadius: 20, paddingHorizontal: 10, paddingVertical: 7 },
-  photoLabelText: { color: "#171717", fontSize: 7, fontWeight: "900", letterSpacing: 0.8 },
-  heading: { marginTop: 23 },
+  heading: { marginTop: 14 },
   eyebrow: { color: "#98775F", fontSize: 7, fontWeight: "900", letterSpacing: 1.4 },
   title: { color: "#171717", fontSize: 34, lineHeight: 37, fontWeight: "900", letterSpacing: -1.3, marginTop: 8 },
   description: { color: "#6F6963", fontSize: 11, lineHeight: 18, marginTop: 9 },
