@@ -32,7 +32,7 @@ export default function LoginScreen() {
         return;
       }
 
-      const savedPassword = await SecureStore.getItemAsync("stylemate-password:" + cleanEmail);
+      const savedPassword = await SecureStore.getItemAsync("stylemate-password");
       if (!savedPassword) {
         Alert.alert(
           "Set up your password",
